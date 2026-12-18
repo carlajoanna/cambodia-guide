@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A personal guide to Cambodia</title>
+<meta name="claude:search" content="A travel website with personal recommendations for Cambodia: temples, nature, food, spas, islands and practical tips, grouped by region. Visitors browse region pages, filter an interactive map of pinned places, read good-to-know advice and suggest new places through a form. Warm sunset colours with an illustrated temple scene, like a friendly travel guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#170d1b);--ink:light-dark(#2b1630,#f7eef3);--soft:light-dark(#6d5872,#c9b6cf);
+--plum:#2b1630;--pink:light-dark(#c2255c,#ff6b9a);--saffron:#f29d1f;--panel:light-dark(#fbf3ee,#24152a);--line:light-dark(#ecdcd6,#3a2742);
+--land:light-dark(#f6e3cf,#3a2540);--land2:light-dark(#dcdcdc,#2e2b2f);--sea:light-dark(#cfe6ea,#10202b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pink)}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+img,svg{max-width:100%}
+p{margin:0 0 1em;max-width:68ch}
+.soft{color:var(--soft)}
+/* colour-scheme picker (preview only) */
+#palbtn{position:fixed;left:14px;bottom:14px;z-index:900;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;background:var(--plum);color:#fff;box-shadow:0 4px 16px #0005;cursor:pointer}
+#palbox{position:fixed;left:14px;bottom:64px;z-index:900;width:min(380px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0005;padding:12px}
+#palbox h3{font-size:16px;margin:2px 4px 8px}
+.palopt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:10px;padding:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+.palopt:hover{background:var(--panel)}.palopt[aria-pressed=true]{border-color:var(--pink);background:var(--panel)}
+.palsw{display:flex;grid-row:span 2}.palsw i{width:20px;height:34px;display:block}.palsw i:first-child{border-radius:6px 0 0 6px}.palsw i:last-child{border-radius:0 6px 6px 0}
+.palopt b{font-size:15px}.palopt small{color:var(--soft);font-size:12.5px;line-height:1.35}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--plum);color:#fff}
+header .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:19px;display:flex;gap:10px;align-items:center;margin-right:auto}
+.logo svg{width:30px;height:30px}
+header .wrap{position:relative;flex-wrap:nowrap}
+#menubtn{width:48px;height:48px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+#menubtn:hover,#menubtn[aria-expanded=true]{background:#ffffff1f}
+#menubtn svg{width:28px;height:28px}
+nav{position:absolute;top:100%;right:max(5vw,16px);background:var(--plum);border-radius:0 0 14px 14px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 10px 24px #0004}
+nav a{color:#f5e6ee;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:500;font-size:17px}
+nav a:hover,nav a[aria-current]{background:#ffffff1f;color:#fff}
+/* hero */
+.hero{background:linear-gradient(#f7b347,#ef7f5a 58%,#d94f76);color:var(--plum);padding:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end;gap:0 24px;padding:clamp(28px,5vw,60px) max(5vw,16px) 0}
+.hero .txt{padding-bottom:clamp(28px,5vw,64px)}
+.hero p{font-size:18px}
+.hero svg{display:block;width:100%;height:auto}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff8;color:var(--plum)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:8px}}
+/* stats */
+.stats{display:flex;gap:12px 40px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-size:34px;line-height:1}
+.stats span{font-size:14px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.card .meta{font-size:14px;color:var(--soft);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.card p{margin:0;font-size:15.5px}
+.card .links{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:15px;font-weight:500}
+.card .links a{padding:6px 0}
+.pick{background:var(--saffron);color:var(--plum);font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px}
+.season{font-size:14px;color:var(--pink);font-weight:500}
+/* regions */
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:28px 32px}
+.area h3 a{color:inherit;text-decoration:none}.area h3 a:hover{color:var(--pink)}.area p{margin:0 0 4px;font-size:15px}h2.sub{font-size:24px;margin:28px 0 14px}h2.sub:first-child{margin-top:0}
+.area h3{font-size:22px;border-bottom:3px solid var(--plum);padding-bottom:6px}
+:root[data-theme=dark] .area h3{border-color:var(--soft)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .area h3{border-color:var(--soft)}}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist a{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.rlist a:hover{color:var(--pink)}
+.rlist small{color:var(--soft);font-weight:400;font-size:14px;text-align:right}
+.lead{font-size:clamp(17px,1.8vw,19px);max-width:75ch;margin:0 0 18px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px;align-items:center}
+.lg button,.lg span{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;font:inherit;color:var(--ink);min-height:36px}
+.lg button{cursor:pointer}.lg button:hover{color:var(--pink)}
+.lg svg{width:22px;height:15px;flex:none}
+.lgriver{fill:none;stroke:light-dark(#7fb6c6,#3a6f82);stroke-width:2.5;stroke-linecap:round}
+.lgnb{fill:var(--land2);stroke:light-dark(#c4c4c4,#46404a)}
+.lgsea{fill:var(--sea);stroke:light-dark(#8fbfcb,#2b5566)}
+.allbtn{margin:22px 0 6px}
+.mres{margin-top:20px}.mres .sub{font-size:1.05rem;margin:18px 0 10px}
+.rnd{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:18px 0}
+.rdres{max-width:560px;margin-top:8px}.rdres .card{font-size:1.05em}
+.rollin{animation:rollin .35s ease}@keyframes rollin{from{transform:scale(.96);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rollin{animation:none}}
+.btn.big{background:var(--saffron);color:var(--plum);min-height:56px;padding:0 28px;font-size:18px;gap:10px;box-shadow:0 4px 14px #0003}
+.btn.big:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.sel{flex:1 1 160px}
+.sheet{width:100%;border-collapse:collapse;font-size:15px}
+.sheet th{text-align:left;padding:10px 10px;border-bottom:2px solid var(--ink);font-size:14px}
+.sheet td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;max-width:100%}
+.sheet td.dcol{min-width:240px;font-size:14.5px}
+.sheet td b{font-weight:700}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;min-width:0!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+/* filters */
+.filters{background:var(--panel);border-radius:14px;padding:14px 16px 4px;margin:0 0 20px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.search{flex:1 1 220px;flex-direction:row;align-items:center;gap:10px}
+.search input{flex:1}
+.flabel{font-weight:700;font-size:15px;align-self:center;margin-right:4px}
+.chip small{color:inherit;opacity:.7;font-size:13px}
+.pickchip[aria-pressed=true]{background:var(--saffron)!important;border-color:var(--saffron)!important;color:var(--plum)!important}
+.fcount{margin:0 0 10px;font-size:15px}
+.cimg{margin:-18px -18px 10px;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px 14px 0 0;background:var(--line)}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cimg figcaption{position:absolute;right:0;bottom:0;font-size:10.5px;line-height:1.3;padding:2px 7px;background:#000a;color:#fff;border-top-left-radius:6px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .desc{margin:6px 0}.card .mytip{margin:6px 0;font-size:.95em}
+.dds{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dd{position:relative}
+.dd summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:600;min-width:180px;justify-content:space-between}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"▾";font-size:13px;opacity:.7}
+.dd[open] summary::after{content:"▴"}
+.dd .ddn{font-weight:400;font-size:14px;opacity:.75;margin-left:auto}
+.dd.on summary{border-color:var(--plum)}.dd.on .ddn{opacity:1;font-weight:700}
+.ddl{position:absolute;z-index:800;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:min(320px,90vw);max-height:320px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003;padding:6px}
+.ddl label{display:flex;flex-direction:row;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:400;white-space:nowrap}
+.ddl label:hover{background:var(--panel)}.ddl label[hidden]{display:none}
+.ddl input{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--plum);margin:0;flex:none}
+.ddl small{margin-left:auto;opacity:.6;padding-left:12px}
+.filters .chips{margin-bottom:10px}
+.map .prov{fill:none;cursor:pointer}
+.map .water{pointer-events:none}.map .lake{fill:var(--sea);stroke:light-dark(#8fbfcb,#2b5566);stroke-width:1;vector-effect:non-scaling-stroke}
+.map .river{fill:none;stroke:light-dark(#7fb6c6,#3a6f82);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map .wlbl{fill:light-dark(#3f7f93,#7fb6c6);font-style:italic;font-size:16px;font-weight:500;pointer-events:none}
+.map .r0,.lg .r0{fill:light-dark(#f3d9a4,#5a4526)}.map .r1,.lg .r1{fill:light-dark(#bfe0dc,#1f4a46)}.map .r2,.lg .r2{fill:light-dark(#f4c6cf,#5a2a3a)}.map .r3,.lg .r3{fill:light-dark(#c9d6f0,#2c3a5c)}.map .r4,.lg .r4{fill:light-dark(#d9cbe8,#3f3157)}.map .r5,.lg .r5{fill:light-dark(#cfe3bf,#34492a)}
+.map .prov:hover{opacity:.8}.map .prov.dim{opacity:.35}
+.street{position:absolute;inset:0;z-index:2;background:var(--sea)}
+#streetmap{position:absolute;inset:0}
+#streetmap svg,#streetmap img{max-width:none}
+.snote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:500;background:var(--bg);color:var(--ink);padding:14px 18px;border-radius:12px;box-shadow:0 2px 10px #0004;max-width:80%;text-align:center;margin:0}
+.map .zoom,.map .zpm,.map .znav{z-index:600}
+.zpm{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px}
+.zpm button{width:34px;height:34px;border-radius:8px;border:0;background:var(--bg);color:var(--ink);font-weight:700;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 4px #0003}
+.map.streeton .zpm{display:none}
+.znav{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:600;display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;box-shadow:0 1px 6px #0004;padding:4px;max-width:calc(100% - 20px)}
+.znav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.znav button:hover{background:var(--plum);color:#fff}
+.znav span{font-weight:700;font-size:15px;padding:0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map .rlbl{fill:var(--ink);font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:light-dark(#fff8,#0006);stroke-width:3px}
+.fdet{margin-top:18px}.ftop{margin:0 0 18px;max-width:980px}.ftitle{font-size:22px;margin:0 0 10px}.fdet .filters{border-radius:14px!important}
+.fdet summary{cursor:pointer;font-weight:700;font-size:18px;min-height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--panel);border-radius:14px;list-style:none}
+.fdet summary::-webkit-details-marker{display:none}
+.fdet summary::after{content:"▾";margin-left:auto;transition:transform .2s}
+.fdet[open] summary{border-radius:14px 14px 0 0}.fdet[open] summary::after{transform:rotate(180deg)}
+.fdet .filters{border-radius:0 0 14px 14px;margin:0}
+.map .prov{stroke:light-dark(#c9a98c,#6d4f74);stroke-width:.8;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.map .plbl{fill:light-dark(#a07f66,#9c84a3);font-style:italic;font-weight:500;text-anchor:middle;pointer-events:none}
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+/* map */
+.mapbox{max-width:980px}
+
+@media(max-width:820px){.mapbox{grid-template-columns:1fr}.rmap{order:-1}}
+@media(min-width:821px){.map.rmap{position:sticky;top:110px}}
+.map{background:var(--sea);border-radius:16px;overflow:hidden;position:relative}
+.map>svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.map .kh{fill:var(--land);stroke:light-dark(#c9a98c,#6d4f74);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.map .nb{fill:var(--land2);stroke:light-dark(#c4c4c4,#46404a);stroke-width:1;vector-effect:non-scaling-stroke}
+.map .lbl{font-size:22px;fill:var(--soft);font-weight:500}
+.town rect{fill:var(--soft)}.town text{fill:var(--soft);font-weight:500;paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round}
+.pin{cursor:pointer;stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.pin.on{stroke:var(--plum);stroke-width:3}
+.map svg .vb{transition:none}
+.zoom{position:absolute;top:10px;right:10px;display:flex;align-items:center;background:var(--bg);color:var(--ink);border-radius:10px;box-shadow:0 1px 4px #0003;font-weight:700;font-size:15px}
+.zoom button{min-width:40px;min-height:40px;border:0;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;border-radius:10px}
+.zoom button:hover:not(:disabled){background:var(--panel)}
+.zoom button:disabled{opacity:.3;cursor:default}
+.zoom span{padding:0 2px}
+.ptip{position:absolute;z-index:700;pointer-events:none;background:var(--plum);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));box-shadow:0 2px 8px #0004}
+.pop{position:absolute;z-index:710;width:min(340px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;border-radius:14px;box-shadow:0 8px 30px #0005;background:var(--bg)}
+.pop .card{margin:0;border-radius:14px}
+.pop .x{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:600px){.pop{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-height:70%}}
+#plist .card{cursor:pointer}.hint{background:var(--panel);border-radius:14px;padding:18px}.hint p{margin:0}
+.side .card.on{outline:3px solid var(--saffron)}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}
+.tip{padding:16px 0;border-top:2px solid var(--line)}
+.tip h3{color:var(--pink)}
+.tip p{margin:0 0 6px}
+.tip a{overflow-wrap:anywhere;font-size:15px}
+/* form */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:820px}
+form .full{grid-column:1/-1}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:120px;resize:vertical}
+.note{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px}
+.thanks{background:var(--saffron);color:var(--plum);border-radius:14px;padding:18px 20px;max-width:820px}
+/* strip */
+.more{background:var(--plum);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff1f;color:#fff;text-decoration:none;transition:background .15s,transform .15s}
+.tile:hover{background:#ffffff1f;transform:translateY(-2px)}
+.tile[hidden]{display:none}
+.tile .ti{font-size:26px;line-height:1}
+.tile h3{font-size:20px;margin:6px 0 0;color:#fff}
+.tile p{margin:0 0 10px;color:#f0dde7;font-size:15px;flex:1}
+.tile .tbtn{align-self:flex-start;background:var(--saffron);color:var(--plum);font-weight:700;border-radius:999px;padding:9px 16px;font-size:15px}
+footer{background:var(--deep,#1c0e20);color:var(--deepink,#cdb8d2);font-size:14px}
+footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff}
+.crumb{font-size:15px;margin-bottom:8px}
+.crumb a{text-decoration:none}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:10px 20px;flex-wrap:wrap;margin-bottom:18px}
+.head2 h2{margin:0}
+.loading{padding:60px 0;color:var(--soft)}
+[hidden]{display:none!important}
+.ddl label{flex-direction:row;font-weight:400}.ddl input{width:18px;height:18px;min-height:0;padding:0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" style="fill:var(--saffron)"/><path d="M8 24h16v-3H8zM10 21l1-6 1-3 1 3 1 6M15 21l.6-8 .4-5 .4 5 .6 8M18 21l1-6 1-3 1 3 1 6" style="fill:var(--plum)"/></svg>A personal guide to Cambodia</a>
+  <button id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <nav id="nav" hidden>
+    <a href="#home">Map</a><a href="#places">All places</a><a href="#tips">Good to know</a><a href="#suggest">Suggest a place</a><a href="#random">Random destination generator</a>
+  </nav>
+</div></header>
+
+<main id="main">
+  <div class="band"><div class="wrap loading" id="loading">Loading places…</div></div>
+</main>
+
+<section class="band more" aria-label="More on this site"><div class="wrap tiles">
+  <a class="tile" id="strip3" href="#places"><span class="ti" aria-hidden="true">🔎</span><h3>Looking for something specific?</h3><p>See every place in one list and filter by region, province, type or keyword.</p><span class="tbtn">All places <span aria-hidden="true">→</span></span></a>
+  <a class="tile" id="strip2" href="#tips"><span class="ti" aria-hidden="true">🧭</span><h3>Planning your trip?</h3><p>Practical tips on safety, getting around, tours, SIM cards, paying and more.</p><span class="tbtn">Good to know <span aria-hidden="true">→</span></span></a>
+  <a class="tile" id="strip" href="#suggest"><span class="ti" aria-hidden="true">💌</span><h3>Know a place that belongs here?</h3><p>Send it in. Every suggestion is read before it goes on the site.</p><span class="tbtn">Suggest a place <span aria-hidden="true">→</span></span></a>
+  <a class="tile" id="strip4" href="#random"><span class="ti" aria-hidden="true">🎲</span><h3>Can't decide where to go?</h3><p>Let chance pick a destination for you. Don't like it? Roll again.</p><span class="tbtn">Random destination <span aria-hidden="true">→</span></span></a>
+</div></section>
+<footer class="band"><div class="wrap">
+  <span></span>
+  <span><a href="#about">About this site</a></span>
+</div></footer>
+
+
+
+<script src="config.js"></script>
+<script src="shapes.js"></script>
+<script>
+{
+const C = window.CONFIG || {places:"places.csv",tips:"tips.csv",form:{action:"",fields:{}}};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+// The 5 regions of the site. Each lists the "region" names used in the spreadsheet.
+// A spreadsheet region not listed here appears under "Other places".
+const AREAS = [ // [name, sheet regions, map colour]
+  ["North-west", ["Siem Reap city","Siem Reap province","Battambang","Preah Vihear","Kampong Thom"], 4],
+  ["Phnom Penh", ["Phnom Penh"], 2],
+  ["Coastal area", ["Kampot & Kep","Sihanoukville","Islands"], 1],
+  ["South-west", ["Koh Kong","Pursat","Kirirom","Kampong Chhnang","Kampong Speu"], 5],
+  ["North-eastern plains", ["Kratie","Mondulkiri","Ratanakiri","Stung Treng"], 0],
+  ["South-east", ["Kandal","Kampong Cham","Takeo","Prey Veng","Svay Rieng"], 3]
+];
+// Which region (position in AREAS) each province belongs to (for the map colours)
+const PROV_AREA = {"Ratanakiri":4,"Mondulkiri":4,"Kratie":4,"Stung Treng":4,
+  "Kampot":2,"Kep":2,"Preah Sihanouk":2,
+  "Phnom Penh":1,"Kandal":5,
+  "Kampong Cham":5,"Takeo":5,"Prey Veng":5,"Svay Rieng":5,
+  "Siem Reap":0,"Battambang":0,"Banteay Meanchey":0,"Oddar Meanchey":0,"Pailin":0,"Preah Vihear":0,"Kampong Thom":0,
+  "Koh Kong":3,"Pursat":3,"Kampong Chhnang":3,"Kampong Speu":3};
+// every province on the map (so all can be picked in filters, even with no places yet)
+const ALLPROV=()=>[...new Set((window.PROVINCES||[]).map(p=>p.n).concat(P.map(p=>p.prov)).filter(Boolean))].sort();
+const provArea=n=>{const i=PROV_AREA[n];return i==null?"":AREAS[i][0]};
+const areaOf = r => (AREAS.find(a=>a[1].includes(r))||["Other places"])[0];
+const CAT_COLORS = ["#c2255c","#e67700","#2b8a3e","#1971c2","#7048e8","#0c8599","#d9480f","#862e9c","#5c940d","#a61e4d","#364fc7","#495057"];
+
+// Small CSV reader (handles quotes, commas and line breaks inside cells)
+function csv(text){
+  const rows=[];let row=[],cell="",q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c=='"')q=true;
+    else if(c==','){row.push(cell);cell=""}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(cell);rows.push(row);row=[];cell=""}
+    else cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}
+  const head=(rows.shift()||[]).map(h=>h.trim().toLowerCase());
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()])));
+}
+async function load(url){const r=await fetch(url);if(!r.ok)throw new Error(url+": "+r.status);return csv(await r.text())}
+
+let P=[],T=[],cats=[],regions=[],catColor={};
+const yes = v => /^(y|yes|x|true|1)$/i.test(v||"");
+const isUrl = v => /^https?:\/\//i.test(v||"");
+
+// ---- shared pieces
+function card(p){
+  const l1=isUrl(p.link_1)?`<a href="${esc(p.link_1)}" target="_blank" rel="noopener">${/maps/.test(p.link_1)?"Ratings &amp; reviews on Google Maps":"Website"}</a>`:"";
+  const l2=isUrl(p.link_2)?`<a href="${esc(p.link_2)}" target="_blank" rel="noopener">More info</a>`:"";
+  const img=isUrl(p.image)?`<figure class="cimg"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('figure').remove()">${p.image_credit?`<figcaption>${esc(p.image_credit)}</figcaption>`:""}</figure>`:"";
+  return `<article class="card${img?" hasimg":""}" data-id="${esc(p.id)}">${img}
+    <div class="meta"><span class="dot" style="background:${catColor[p.category]||"#888"}"></span>${esc(p.category)} · <a href="#r-${slug(p.area)}">${esc(p.region)}</a>${p.pick?' <span class="pick">Top pick</span>':""}</div>
+    <h3>${esc(p.name)}</h3>
+    ${p.description?`<p class="desc">${esc(p.description)}</p>`:""}
+    ${p.best_season?`<div class="season">Best time: ${esc(p.best_season)}</div>`:""}
+    <div class="links">${l1}${l2}</div>
+  </article>`;
+}
+// Filter bar: search, categories (pick several) and top picks
+const dd=(k,label,items)=>`<details class="dd" data-k="${k}"><summary><span>${label}</span><b class="ddn">All</b></summary><div class="ddl" role="group" aria-label="${label}">
+  ${items.map(([v,txt,n,col])=>`<label data-v="${esc(v)}"><input type="checkbox" value="${esc(v)}">${col?`<span class="dot" style="background:${col}"></span>`:""}<span class="ddt">${esc(txt)}</span> <small>${n}</small></label>`).join("")}</div></details>`;
+const filterBar = (id,list,base=P,o={}) => {
+  const provs=o.noReg?[...new Set(base.map(p=>p.prov).concat(ALLPROV().filter(n=>provArea(n)===base[0]?.area)).filter(Boolean))].sort():ALLPROV();
+  const regs=regions.filter(r=>base.some(p=>p.area===r));
+  return `<div class="filters" id="${id}">
+  <div class="frow"><label class="search"><span>Search</span><input type="search" id="${id}-q" placeholder="Place name or description"></label>
+    <button class="chip pickchip" type="button" data-pick aria-pressed="false">Top picks only</button>
+    <button class="chip clear" type="button" data-clear hidden>Clear filters</button></div>
+  <div class="dds">${dd("cats","Category",list.map(c=>[c,c,base.filter(p=>p.category===c).length,catColor[c]]))}
+  ${o.noReg||regs.length<2?"":dd("regs","Region",regs.map(r=>[r,r,base.filter(p=>p.area===r).length]))}
+  ${provs.length<2?"":dd("provs","Province",provs.map(v=>[v,v,base.filter(p=>p.prov===v).length]))}</div>
+  <p class="fcount soft" aria-live="polite"></p></div>`};
+function wireFilter(id,base,onChange){
+  const root=$("#"+id),st={cats:new Set(),regs:new Set(),provs:new Set(),pick:false,q:""};
+  const test=p=>(!st.cats.size||st.cats.has(p.category))&&(!st.regs.size||st.regs.has(p.area))&&(!st.provs.size||st.provs.has(p.prov))&&(!st.pick||p.pick)&&(!st.q||(p.name+" "+(p.description||"")+" "+p.region+" "+p.prov+" "+p.category).toLowerCase().includes(st.q));
+  const active=()=>!!(st.cats.size||st.regs.size||st.provs.size||st.pick||st.q);
+  const sync=()=>{root.querySelectorAll(".dd").forEach(d=>{const set=st[d.dataset.k];d.querySelector(".ddn").textContent=set.size?set.size+" selected":"All";d.classList.toggle("on",!!set.size);
+      d.querySelectorAll("input").forEach(i=>i.checked=set.has(i.value))});
+    // only offer provinces inside the chosen regions
+    const pd=root.querySelector('.dd[data-k="provs"]');if(pd)pd.querySelectorAll("label").forEach(l=>{const v=l.dataset.v;l.hidden=!!st.regs.size&&!st.regs.has(provArea(v))&&!P.some(p=>p.prov===v&&st.regs.has(p.area))})};
+  const go=()=>{sync();const n=base().filter(test).length;root.querySelector(".fcount").textContent=`Showing ${n} place${n==1?"":"s"}`;
+    root.querySelector("[data-clear]").hidden=!active();onChange()};
+  root.addEventListener("change",e=>{const i=e.target;if(i.type!=="checkbox")return;const set=st[i.closest(".dd").dataset.k];i.checked?set.add(i.value):set.delete(i.value);
+    if(i.closest('.dd[data-k="regs"]')&&st.regs.size)[...st.provs].forEach(v=>{if(!st.regs.has(provArea(v))&&!P.some(p=>p.prov===v&&st.regs.has(p.area)))st.provs.delete(v)});go()});
+  root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.hasAttribute("data-clear")){st.cats.clear();st.regs.clear();st.provs.clear();st.pick=false;st.q="";$("#"+id+"-q").value="";root.querySelector("[data-pick]").setAttribute("aria-pressed","false")}
+    else if(b.hasAttribute("data-pick")){st.pick=!st.pick;b.setAttribute("aria-pressed",st.pick)}
+    go()});
+  root.querySelectorAll(".dd").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)root.querySelectorAll(".dd").forEach(x=>{if(x!==d)x.open=false})}));
+  document.addEventListener("click",e=>{if(!e.target.closest("#"+id+" .dd"))root.querySelectorAll(".dd[open]").forEach(d=>d.open=false)});
+  $("#"+id+"-q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();go()});
+  return {test,go,active};
+}
+
+// ---- map (drawn from the latitude/longitude columns)
+const G={lon0:102.2,lat1:14.8,k:Math.cos(12.5*Math.PI/180),s:1000/((107.8-102.2)*Math.cos(12.5*Math.PI/180)),W:1000,H:841};
+const xy = p => [(+p.longitude-G.lon0)*G.k*G.s,(G.lat1-+p.latitude)*G.s];
+const hasXY = p => isFinite(parseFloat(p.latitude)) && isFinite(parseFloat(p.longitude));
+function mapSVG(id){
+  const S=window.SHAPES||{};
+  const nb=["TH","LA","VN"].map(c=>S[c]?`<path class="nb" d="${S[c]}"/>`:"").join("");
+  return `<svg id="${id}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Map of Cambodia with recommended places">
+    ${nb}${S.KH?`<path class="kh" d="${S.KH}"/>`:""}${(window.PROVINCES||[]).map(p=>{const a=PROV_AREA[p.n];return `<path class="prov${a!=null?" r"+AREAS[a][2]:""}" data-prov="${esc(p.n)}" ${a!=null?`data-area="${esc(AREAS[a][0])}"`:""} d="${p.d}"><title>${esc(p.n)}${a!=null?" · "+esc(AREAS[a][0]):""}</title></path>`}).join("")}
+    <text class="lbl" x="120" y="60">Thailand</text><text class="lbl" x="640" y="40">Laos</text><text class="lbl" x="880" y="560">Vietnam</text><text class="lbl" x="20" y="828">Gulf of Thailand</text>
+    ${(()=>{const W=window.WATER||{R:[],L:[]};return `<g class="water">${W.L.map(l=>`<path class="lake" d="${l.d}"><title>${esc(l.n)}</title></path>`).join("")}${W.R.map(r=>`<path class="river" d="${r.d}" stroke-width="${r.w}"/>`).join("")}</g>`})()}
+    <text class="wlbl" x="345" y="290" transform="rotate(47 345 290)">Tonle Sap</text><text class="wlbl" x="640" y="400" transform="rotate(80 640 400)">Mekong</text>
+    <g class="pins"></g></svg>`;
+}
+const TOWNS=[["Phnom Penh",11.556,104.928],["Siem Reap",13.362,103.86],["Battambang",13.095,103.202],["Kampot",10.61,104.18],["Sihanoukville",10.627,103.522],["Kratie",12.488,106.019],["Koh Kong",11.617,102.984],["Sen Monorom",12.455,107.188],["Banlung",13.739,106.987],["Pursat",12.538,103.919],["Kampong Cham",11.993,105.46],["Kampong Thom",12.711,104.889]];
+function drawPins(svg,list,sel){
+  const vb=svg.viewBox.baseVal, px=vb.width/(svg.clientWidth||700), r=6*px, fs=12.5*px;
+  const towns=TOWNS.map(([n,la,lo])=>{const [x,y]=xy({latitude:la,longitude:lo});return `<g class="town"><rect x="${(x-fs/5).toFixed(1)}" y="${(y-fs/5).toFixed(1)}" width="${(fs/2.5).toFixed(1)}" height="${(fs/2.5).toFixed(1)}"/><text ${x>vb.x+vb.width*.8?`text-anchor="end" x="${(x-fs/2).toFixed(1)}"`:`x="${(x+fs/2).toFixed(1)}"`} y="${(y-fs/3).toFixed(1)}" font-size="${fs.toFixed(1)}">${n}</text></g>`}).join("");
+  const zoomed=vb.width<520, small=["Kep","Pailin","Phnom Penh","Preah Sihanouk"];
+  const PR=window.PROVINCES||[];
+  const rlbl=true?"":AREAS.map(([a],i)=>{let ps=PR.filter(p=>PROV_AREA[p.n]===i&&!small.includes(p.n));if(!ps.length)ps=PR.filter(p=>PROV_AREA[p.n]===i);if(!ps.length)return"";
+    let x=ps.reduce((t,p)=>t+p.c[0],0)/ps.length,y=ps.reduce((t,p)=>t+p.c[1],0)/ps.length;if(i===4){x=255;y=150}if(i===3){x=655;y=650}
+    const lines=a.split(/ (?=& )/),fz=15*px;
+    return `<text class="rlbl" x="${x.toFixed(0)}" y="${(y-(lines.length-1)*fz*.55).toFixed(0)}" font-size="${fz.toFixed(1)}">${lines.map((l,k)=>`<tspan x="${x.toFixed(0)}" dy="${k?fz.toFixed(1):0}">${esc(l)}</tspan>`).join("")}</text>`}).join("");
+  const provs=PR.filter(p=>zoomed||!small.includes(p.n)).map(p=>`<text class="plbl" x="${p.c[0]}" y="${(p.c[1]+(zoomed?0:13*px)).toFixed(0)}" font-size="${((zoomed?11.5:9.5)*px).toFixed(1)}">${esc(p.n)}</text>`).join("")+rlbl;
+  svg.querySelector(".pins").innerHTML=provs+(zoomed?towns:"")+list.filter(hasXY).map(p=>{const [x,y]=xy(p);
+    return `<circle class="pin${sel==p.id?" on":""}" data-id="${esc(p.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(p.pick?r*1.35:r).toFixed(2)}" fill="${catColor[p.category]||"#888"}" aria-label="${esc(p.name)}"></circle>`}).join("");
+}
+// Find each place's province from its coordinates (nearest province if the dot is just off the coast)
+function setProvinces(){
+  const rings=(window.PROVINCES||[]).map(p=>({n:p.n,r:p.d.split("Z").filter(Boolean).map(seg=>seg.replace("M","").split("L").map(t=>t.split(",").map(Number)))}));
+  const inside=(x,y,ring)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+  P.forEach(p=>{p.prov=p.province||(p.region==="Phnom Penh"?"Phnom Penh":/^Siem Reap/.test(p.region)?"Siem Reap":"");if(p.prov||!hasXY(p)||!rings.length)return;const [x,y]=xy(p);
+    const hit=rings.find(q=>q.r.some(r=>inside(x,y,r)));
+    if(hit){p.prov=hit.n;return}
+    let best=1e9;rings.forEach(q=>q.r.forEach(r=>r.forEach(([ax,ay],i)=>{const [bx,by]=r[(i+1)%r.length],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)),d=(ax+t*dx-x)**2+(ay+t*dy-y)**2;if(d<best){best=d;p.prov=q.n}})))});
+}
+function fitBox(svg,b){
+  let w=b.width*1.15+20,h=b.height*1.15+20;if(w/h>G.W/G.H)h=w*G.H/G.W;else w=h*G.W/G.H;
+  w=Math.min(w,G.W);h=Math.min(h,G.H);const cx=b.x+b.width/2,cy=b.y+b.height/2;
+  svg.setAttribute("viewBox",`${Math.max(0,Math.min(G.W-w,cx-w/2)).toFixed(1)} ${Math.max(0,Math.min(G.H-h,cy-h/2)).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+}
+function fit(svg,list){
+  const pts=list.filter(hasXY).map(xy);
+  if(!pts.length){svg.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);return}
+  let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+  let w=Math.max((x1-x0)*1.5+30,260),h=w*G.H/G.W; if((y1-y0)*1.5+30>h&&(y1-y0)*1.5+30>260*G.H/G.W){h=(y1-y0)*1.5+30;w=h*G.W/G.H}
+  w=Math.min(w,G.W);h=Math.min(h,G.H);
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  svg.setAttribute("viewBox",`${Math.max(0,Math.min(G.W-w,cx-w/2)).toFixed(1)} ${Math.max(0,Math.min(G.H-h,cy-h/2)).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+}
+
+// ---- pages
+const pages = {
+  home(){
+    const picks=P.filter(p=>p.pick);
+    return `<section class="band intro"><div class="wrap">
+      <p class="lead">A few recommendations for travelling in Cambodia, based on personal experience. This should provide as basis to discover additional information on what to do and where in Cambodia but is not holistic in itself. There are many more amazing gems to be discovered. Click on a dot to see the place or a region to zoom in.</p>
+      <div class="fdet ftop" id="fdet"><h2 class="ftitle">Filters</h2>${filterBar("mf",cats)}</div>
+      <div class="mapbox">
+        <div class="map">${mapSVG("bigmap")}<div class="zpm"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div><div class="zoom" role="group" aria-label="Map level"><button type="button" id="zup" aria-label="Up a level" disabled>▲</button><span>Level</span><button type="button" id="zdown" aria-label="Down a level">▼</button></div><div class="znav" id="znav" hidden><button type="button" id="zprev" aria-label="Previous">‹</button><span id="zname"></span><button type="button" id="znext" aria-label="Next">›</button></div><div class="street" id="street" hidden><div id="streetmap"></div><p class="snote" id="snote" hidden>The street map shows once the website is online. It can't load in this preview.</p></div><div class="ptip" id="ptip" hidden></div><div class="pop" id="side" hidden role="dialog" aria-label="Place details"></div></div>
+      </div>
+      <div class="lg" id="legend" aria-label="Map legend">${AREAS.map(([a,,c])=>`<button type="button" data-reg="${esc(a)}"><svg viewBox="0 0 20 14" aria-hidden="true"><rect class="r${c}" width="20" height="14" rx="3"/></svg>${esc(a)}</button>`).join("")}
+        <span><svg viewBox="0 0 20 14" aria-hidden="true"><rect class="lgnb" width="20" height="14" rx="3"/></svg>Neighbouring countries</span>
+        <span><svg viewBox="0 0 20 14" aria-hidden="true"><path class="lgriver" d="M1 10C6 2 12 13 19 4"/></svg>Rivers</span>
+        <span><svg viewBox="0 0 20 14" aria-hidden="true"><rect class="lgsea" width="20" height="14" rx="3"/></svg>Lakes and sea</span></div>
+      <div class="mres" id="mres"></div>
+      <div class="allbtn"><a class="btn big" href="#places">See all ${P.length} places in a list <span aria-hidden="true">→</span></a></div>
+      </div></section>
+`;
+  },
+  region(name){
+    const list=P.filter(p=>p.area===name);
+    if(!list.length) return notFound();
+    const subs=[...new Set(list.map(p=>p.region))];
+    const rc=cats.filter(c=>list.some(p=>p.category===c));
+    return `<section class="band"><div class="wrap">
+      <h1>${esc(name)}</h1><p class="soft">${list.length} recommended place${list.length>1?"s":""}${list.some(p=>p.pick)?`, including ${list.filter(p=>p.pick).length} top pick${list.filter(p=>p.pick).length>1?"s":""}`:""}. Areas: ${esc(subs.join(", "))}.</p>
+      <div class="mapbox">
+        <div>${filterBar("rf",rc,list,{noReg:true})}
+          <div id="rgrid">${grouped(list)}</div></div>
+        <div class="map rmap">${mapSVG("rmap")}</div>
+      </div></div></section>`;
+  },
+  places(){
+    const provs=ALLPROV();
+    return `<section class="band"><div class="wrap">
+      <h1>All places</h1><p class="soft">Every recommendation in one list. Filter by region, province or type.</p>
+      <div class="filters"><div class="frow">
+        <label class="sel">Region<select id="pl-reg"><option value="">All regions</option>${regions.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+        <label class="sel">Province<select id="pl-prov"><option value="">All provinces</option>${provs.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+        <label class="sel">Type<select id="pl-cat"><option value="">All types</option>${cats.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+        <label class="search"><span>Search</span><input type="search" id="pl-q" placeholder="Place name or description"></label>
+        <button class="chip pickchip" type="button" id="pl-pick" aria-pressed="false">Top picks only</button>
+        <button class="chip" type="button" id="pl-clear">Clear</button></div>
+        <p class="fcount soft" id="pl-count"></p></div>
+      <div class="scroll"><table class="stack sheet"><thead><tr><th>Place</th><th>Type</th><th>Region</th><th>Province</th><th>Area</th><th>Description</th><th>Links</th></tr></thead><tbody id="pl-body"></tbody></table></div>
+    </div></section>`;
+  },
+  random(){
+    return `<section class="band"><div class="wrap"><h1>Random destination generator</h1>
+      <p class="soft">Can't decide? Let chance choose a place for you. Narrow it down if you like, then roll again as often as you want.</p>
+      <div class="filters rnd"><label class="sel">Region<select id="rd-reg"><option value="">Anywhere</option>${regions.map(r=>`<option>${esc(r)}</option>`).join("")}</select></label>
+        <label class="sel">Type<select id="rd-cat"><option value="">Any type</option>${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+        <button class="chip pickchip" type="button" id="rd-pick" aria-pressed="false">Top picks only</button></div>
+      <div class="rdres" id="rd-res" aria-live="polite"></div>
+      <div class="allbtn"><button class="btn big" type="button" id="rd-go"><span aria-hidden="true">🎲</span> Pick another destination</button></div>
+    </div></section>`;
+  },
+  tips(){
+    return `<section class="band"><div class="wrap"><h1>Good to know</h1><p class="soft">Practical things that make a trip to Cambodia easier.</p>
+      <div class="tips">${T.map(tipHTML).join("")}</div></div></section>`;
+  },
+  suggest(){
+    const live=!!C.form?.action;
+    return `<section class="band"><div class="wrap">
+      <h1>Suggest a place</h1>
+      <p>Know somewhere that should be on this site? Tell us about it. Each suggestion is read and checked before it is added.</p>
+      ${live?"":`<p class="note">Preview: this form is not connected yet, so nothing you type here is sent.</p>`}
+      <div class="thanks" id="thanks" hidden><h3>Thank you!</h3><p style="margin:0">Your suggestion has been received and will be reviewed before it appears on the site.</p></div>
+      <form id="sform" novalidate>
+        <label>Name of the place<input id="s-name" required autocomplete="off"></label>
+        <label>Category<select id="s-category"><option value="">Choose a category</option>${(C.form?.categories||cats).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+        <label class="full">Google Maps link<input id="s-link" type="url" inputmode="url" required placeholder="https://maps.app.goo.gl/..."></label>
+        <label class="full">Why do you recommend it?<textarea id="s-tip" required placeholder="What makes it special, when to go, anything to know"></textarea></label>
+        <label>Your name (optional)<input id="s-who" autocomplete="name"></label>
+        <div class="full"><button class="btn" type="submit">Send suggestion</button> <span id="ferr" class="season" role="alert"></span></div>
+      </form></div></section>`;
+  },
+  about(){
+    return `<section class="band"><div class="wrap"><h1>About this site</h1>
+      <p>This site collects personal recommendations for travelling in Cambodia, to make good places and practical information easier to find and share. It is free to use and has no ads.</p>
+      <p>Places are checked before they are added, but things change: opening times, prices and border rules can move quickly, so please check before you go. If something is out of date, <a href="#suggest">let us know</a>.</p>
+      <p class="soft">Map outlines: Natural Earth (public domain).</p></div></section>`;
+  }
+};
+function grouped(list){const ord=AREAS.flatMap(a=>a[1]),subs=[...new Set(list.map(p=>p.region))].sort((a,b)=>(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99));
+  return subs.map(r=>`${subs.length>1?`<h2 class="sub">${esc(r)}</h2>`:""}<div class="grid">${list.filter(p=>p.region===r).map(card).join("")}</div>`).join("")}
+function notFound(){return `<section class="band"><div class="wrap"><h1>Page not found</h1><p><a href="#home">Back to the home page</a></p></div></section>`}
+function areasHTML(){
+  return `<div class="areas">${regions.map(a=>{const l=P.filter(p=>p.area===a),subs=[...new Set(l.map(p=>p.region))];
+    return `<div class="area"><h3><a href="#r-${slug(a)}">${esc(a)}</a></h3><p class="soft">${l.length} place${l.length>1?"s":""}</p><ul class="rlist">${subs.map(r=>{const n=l.filter(p=>p.region===r).length;
+      return `<li><a href="#r-${slug(a)}"><span>${esc(r)}</span><small>${n} place${n>1?"s":""}</small></a></li>`}).join("")}</ul></div>`}).join("")}</div>`;
+}
+function tipHTML(t){
+  const links=(t.links||"").split("|").map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.match(/(.*?)(https?:\/\/\S+)(.*)/);if(!m)return esc(s);
+    const label=(m[1]+m[3]).replace(/[():]/g,"").trim()||m[2].replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
+    return `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(label)}</a>`});
+  return `<div class="tip"><h3>${esc(t.topic)}</h3><p>${esc(t.tip)}</p>${links.length?`<div>${links.join(" · ")}</div>`:""}</div>`;
+}
+
+// ---- page behaviour after render
+function wireRegion(name){
+  const svg=$("#rmap"),list=P.filter(p=>p.area===name);
+  fit(svg,list);drawPins(svg,list);
+  svg.addEventListener("click",e=>{const id=e.target.closest(".pin")?.dataset.id;if(!id)return;const c=document.querySelector(`#rgrid .card[data-id="${CSS.escape(id)}"]`);c?.scrollIntoView({behavior:"smooth",block:"center"})});
+  const f=wireFilter("rf",()=>list,()=>{const sub=list.filter(f.test);$("#rgrid").innerHTML=grouped(sub)||`<p class="soft">No places match these filters.</p>`;drawPins(svg,sub)});f.go();
+}
+function wireMap(){
+  const svg=$("#bigmap"),st={reg:"",prov:"",sel:null};let f;
+  const paths=[...svg.querySelectorAll("path[data-prov]")];
+  const inReg=()=>P.filter(p=>st.prov==="Siem Reap city"?p.region==="Siem Reap city":st.prov?p.prov===st.prov:(!st.reg||p.area===st.reg)),vis=()=>inReg().filter(f.test);
+  const mapEl=svg.closest(".map"),tipEl=$("#ptip"),pop=$("#side");
+  const side=(at)=>{const p=st.sel&&P.find(x=>x.id==st.sel);tipEl.hidden=true;
+    if(!p){pop.hidden=true;pop.innerHTML="";return}
+    pop.innerHTML=`<button type="button" class="x" aria-label="Close">×</button>`+card(p);pop.hidden=false;
+    pop.querySelector(".x").onclick=()=>{st.sel=null;drawPins(svg,vis(),null);side()};
+    const mb=mapEl.getBoundingClientRect();let x,y;
+    if(at){x=at.x;y=at.y}else{const c=svg.querySelector(`.pin[data-id="${CSS.escape(String(p.id))}"]`);if(c){const r=c.getBoundingClientRect();x=r.left+r.width/2-mb.left;y=r.top+r.height/2-mb.top}else{x=mb.width/2;y=mb.height/2}}
+    const w=pop.offsetWidth,h=pop.offsetHeight,g=16;
+    let left=x+g+w<mb.width-10?x+g:x-g-w;left=Math.max(10,Math.min(mb.width-w-10,left));
+    const top=Math.max(10,Math.min(mb.height-h-10,y-h/2));
+    pop.style.left=left+"px";pop.style.top=top+"px"};
+  svg.addEventListener("mouseover",e=>{const c=e.target.closest(".pin");if(!c)return;const p=P.find(x=>x.id==c.dataset.id);if(!p)return;
+    const mb=mapEl.getBoundingClientRect(),r=c.getBoundingClientRect();tipEl.textContent=p.name;tipEl.style.left=(r.left+r.width/2-mb.left)+"px";tipEl.style.top=(r.top-mb.top)+"px";tipEl.hidden=false});
+  svg.addEventListener("mouseout",e=>{if(e.target.closest(".pin"))tipEl.hidden=true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sel){st.sel=null;drawPins(svg,vis(),null);side()}});
+  // Street-level map (OpenStreetMap) for the two cities
+  const DETAIL=["Phnom Penh","Siem Reap"];let lm=null,lyr=null;
+  const loadLeaflet=()=>window.L?Promise.resolve():Promise.all([new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";c.onload=ok;c.onerror=no;document.head.appendChild(c)}),
+    new Promise((ok,no)=>{const j=document.createElement("script");j.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";j.onload=ok;j.onerror=no;document.head.appendChild(j)})]);
+  const streetPins=()=>{if(!lm)return;lyr.clearLayers();vis().filter(hasXY).forEach(p=>{const m=L.circleMarker([+p.latitude,+p.longitude],{radius:p.pick?10:8,color:"#fff",weight:2,fillColor:catColor[p.category]||"#888",fillOpacity:1});
+    m.bindTooltip(p.name,{direction:"top",offset:[0,-8]});m.on("click",e=>{st.sel=p.id;side(e.containerPoint)});m.addTo(lyr)})};
+  const streetOn=()=>!$("#street").hidden;
+  const openStreet=async()=>{const box=$("#street");box.hidden=false;svg.closest(".map").classList.add("streeton");
+    try{await loadLeaflet()}catch(e){$("#snote").hidden=false;return}
+    if(!lm){lm=L.map("streetmap",{zoomControl:false});L.control.zoom({position:"bottomleft"}).addTo(lm);lm.attributionControl.setPrefix(false);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on("tileerror",()=>{$("#snote").hidden=false}).addTo(lm);
+      lyr=L.layerGroup().addTo(lm)}
+    lm.invalidateSize();let pts=inReg().filter(hasXY).map(p=>[+p.latitude,+p.longitude]);
+    if(pts.length>3){const med=i=>pts.map(q=>q[i]).sort((a,b)=>a-b)[pts.length>>1],m0=med(0),m1=med(1),near=pts.filter(q=>Math.abs(q[0]-m0)<.2&&Math.abs(q[1]-m1)<.2);if(near.length)pts=near}
+    if(pts.length)lm.fitBounds(pts,{padding:[30,30],maxZoom:15});streetPins()};
+  const closeStreet=()=>{$("#street").hidden=true;svg.closest(".map").classList.remove("streeton")};
+  const results=()=>{const box=$("#mres");if(!f||!f.active()){box.innerHTML="";return}const l=vis();
+    box.innerHTML=l.length?`<h2 class="ftitle">${l.length} matching place${l.length==1?"":"s"}${st.prov?" in "+esc(st.prov):st.reg?" in "+esc(st.reg):""}</h2>`+grouped(l):`<p class="soft">No places match these filters${st.reg?" here. Try zooming out on the map":""}.</p>`};
+  const redraw=()=>{drawPins(svg,vis(),st.sel);if(streetOn())streetPins();side();results()};
+  const zoom=f=>{const v=svg.viewBox.baseVal;let w=Math.min(G.W,Math.max(30,v.width*f)),h=w*G.H/G.W;const cx=v.x+v.width/2,cy=v.y+v.height/2;
+    svg.setAttribute("viewBox",`${Math.max(0,Math.min(G.W-w,cx-w/2))} ${Math.max(0,Math.min(G.H-h,cy-h/2))} ${w} ${h}`);drawPins(svg,vis(),st.sel);side()};
+  const press=(g,b)=>g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  f=wireFilter("mf",inReg,()=>{st.sel=null;redraw()});
+  const union=ps=>{const b=ps.map(q=>q.getBBox());const x0=Math.min(...b.map(r=>r.x)),y0=Math.min(...b.map(r=>r.y));
+    return {x:x0,y:y0,width:Math.max(...b.map(r=>r.x+r.width))-x0,height:Math.max(...b.map(r=>r.y+r.height))-y0}};
+  const CITY="Siem Reap city",STREET=[CITY,"Phnom Penh"];
+  const show=()=>{const pv=st.prov===CITY?"Siem Reap":st.prov;
+    paths.forEach(q=>q.classList.toggle("dim",!!st.reg&&(pv?q.dataset.prov!==pv:q.dataset.area!==st.reg)));
+    st.sel=null;$("#zup").disabled=!st.reg;$("#zdown").disabled=!!st.prov&&st.prov!=="Siem Reap";
+    if(STREET.includes(st.prov))openStreet();else closeStreet();
+    $("#znav").hidden=!st.reg;$("#zname").textContent=st.prov||st.reg;f.go()};
+  const regList=()=>regions.filter(r=>paths.some(q=>q.dataset.area===r));
+  const nIn=n=>n===CITY?P.filter(p=>p.region===CITY).length:P.filter(p=>p.prov===n&&!(n==="Siem Reap"&&p.region===CITY)).length;
+  const byCount=l=>l.sort((a,b)=>nIn(b)-nIn(a)||a.localeCompare(b));
+  const allProvs=()=>byCount([...new Set(paths.map(q=>q.dataset.prov).filter(Boolean)),CITY]);
+  const areaOf=n=>paths.find(x=>x.dataset.prov===(n===CITY?"Siem Reap":n))?.dataset.area||"";
+  const provsIn=r=>byCount([...new Set(paths.filter(q=>q.dataset.area===r).map(q=>q.dataset.prov))].concat(r===areaOf(CITY)?[CITY]:[]));
+  const step=d=>{if(st.prov){const l=allProvs(),i=l.indexOf(st.prov);setProv(l[(i+d+l.length)%l.length])}
+    else if(st.reg){const l=regList(),i=l.indexOf(st.reg);setReg(l[(i+d+l.length)%l.length])}};
+  const setReg=r=>{st.reg=r;st.prov="";if(r)fitBox(svg,union(paths.filter(q=>q.dataset.area===r)));else svg.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);show()};
+  const setProv=n=>{const q=paths.find(x=>x.dataset.prov===(n===CITY?"Siem Reap":n));st.prov=n;st.reg=areaOf(n)||st.reg;if(q)fitBox(svg,q.getBBox());show()};
+  $("#zup").onclick=()=>st.prov===CITY?setProv("Siem Reap"):st.prov?setReg(st.reg):setReg("");
+  $("#zdown").onclick=()=>st.prov==="Siem Reap"?setProv(CITY):st.reg?setProv(provsIn(st.reg)[0]):setReg(regList()[0]);
+  $("#zprev").onclick=()=>step(-1);$("#znext").onclick=()=>step(1);
+  $("#legend").addEventListener("click",e=>{const b=e.target.closest("[data-reg]");if(b){setReg(b.dataset.reg);svg.scrollIntoView({behavior:"smooth",block:"center"})}});
+  svg.addEventListener("click",e=>{const id=e.target.closest(".pin")?.dataset.id;if(id){st.sel=id;redraw();return}
+    const q=e.target.closest("path[data-prov]");if(!q)return;const a=q.dataset.area,n=q.dataset.prov;
+    if(a&&a!==st.reg)setReg(a);else if(n!==st.prov)setProv(n);else if(n==="Siem Reap")setProv(CITY)});
+  $("#zin").onclick=()=>zoom(.6);$("#zout").onclick=()=>zoom(1/.6);
+  f.go();
+}
+function wirePlaces(){
+  const st={pick:false},g=id=>$("#pl-"+id);
+  const provsOf=r=>ALLPROV().filter(n=>!r||provArea(n)===r||P.some(p=>p.prov===n&&p.area===r));
+  const draw=()=>{const r=g("reg").value,pv=g("prov").value,c=g("cat").value,q=g("q").value.trim().toLowerCase();
+    const l=P.filter(p=>(!r||p.area===r)&&(!pv||p.prov===pv)&&(!c||p.category===c)&&(!st.pick||p.pick)&&(!q||(p.name+" "+(p.description||"")).toLowerCase().includes(q)))
+      .sort((a,b)=>regions.indexOf(a.area)-regions.indexOf(b.area)||a.prov.localeCompare(b.prov)||a.name.localeCompare(b.name));
+    g("count").textContent=`Showing ${l.length} of ${P.length} places`;
+    g("body").innerHTML=l.map(p=>`<tr><td><b>${esc(p.name)}</b>${p.pick?' <span class="pick">Top pick</span>':""}</td><td><span class="dot" style="background:${catColor[p.category]}"></span> ${esc(p.category)}</td><td>${esc(p.area)}</td><td>${esc(p.prov)}</td><td>${esc(p.region)}</td><td class="dcol">${esc(p.description||"")}${p.best_season?`<div class="season">Best time: ${esc(p.best_season)}</div>`:""}</td><td>${isUrl(p.link_1)?`<a href="${esc(p.link_1)}" target="_blank" rel="noopener">Google Maps</a>`:""}${isUrl(p.link_2)?` · <a href="${esc(p.link_2)}" target="_blank" rel="noopener">More info</a>`:""}</td></tr>`).join("")||`<tr><td colspan="7" class="soft">No places match these filters.</td></tr>`};
+  g("reg").onchange=()=>{const keep=g("prov").value,ps=provsOf(g("reg").value);g("prov").innerHTML=`<option value="">All provinces</option>`+ps.map(x=>`<option>${esc(x)}</option>`).join("");if(ps.includes(keep))g("prov").value=keep;draw()};
+  g("prov").onchange=g("cat").onchange=draw;g("q").oninput=draw;
+  g("pick").onclick=()=>{st.pick=!st.pick;g("pick").setAttribute("aria-pressed",st.pick);draw()};
+  g("clear").onclick=()=>{["reg","prov","cat"].forEach(k=>g(k).value="");g("q").value="";st.pick=false;g("pick").setAttribute("aria-pressed","false");g("reg").onchange()};
+  draw();
+}
+function wireSuggest(){
+  const f=$("#sform");
+  f.addEventListener("submit",async e=>{e.preventDefault();
+    const v=id=>$("#s-"+id).value.trim();
+    if(!v("name")||!v("category")||!v("link")||!v("tip")){$("#ferr").textContent="Please add the place name, a category, the Google Maps link and why you recommend it.";return}
+    $("#ferr").textContent="";
+    if(C.form?.action){const body=new URLSearchParams();for(const [k,entry] of Object.entries(C.form.fields||{}))if(entry&&$("#s-"+k))body.append(entry,v(k));
+      try{await fetch(C.form.action,{method:"POST",mode:"no-cors",body})}catch(err){$("#ferr").textContent="Sorry, that didn't go through. Please try again later.";return}}
+    f.reset();f.hidden=true;$("#thanks").hidden=false;
+    if(!C.form?.action)$("#thanks p").textContent="This is the preview, so nothing was sent. Once the form is connected, suggestions will arrive in a spreadsheet for review.";
+  });
+}
+
+function wireRandom(){
+  let last=null;
+  const pool=()=>P.filter(p=>(!$("#rd-reg").value||p.area===$("#rd-reg").value)&&(!$("#rd-cat").value||p.category===$("#rd-cat").value)&&($("#rd-pick").getAttribute("aria-pressed")!=="true"||p.pick));
+  const roll=()=>{const l=pool(),c=l.length>1?l.filter(p=>p!==last):l;const box=$("#rd-res");
+    if(!c.length){box.innerHTML=`<p class="soft">No places match. Try "Anywhere" or "Any type".</p>`;return}
+    last=c[Math.floor(Math.random()*c.length)];box.innerHTML=card(last);box.firstElementChild.classList.add("rollin")};
+  $("#rd-go").onclick=roll;$("#rd-reg").onchange=roll;$("#rd-cat").onchange=roll;
+  $("#rd-pick").onclick=e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");roll()};
+  roll();
+}
+// ---- colour schemes inspired by Cambodian wildlife. CONFIG.palette picks the default; the picker shows only in the preview.
+const PALETTES={
+  lotus:{name:"Lotus & saffron (current)",why:"The current look: deep plum, lotus pink and saffron.",v:{plum:"#2b1630",deep:"#1c0e20",deepink:"#cdb8d2",saffron:"#f29d1f",pink:["#c2255c","#ff6b9a"],bg:["#fff","#170d1b"],ink:["#2b1630","#f7eef3"],soft:["#6d5872","#c9b6cf"],panel:["#fbf3ee","#24152a"],line:["#ecdcd6","#3a2742"]}},
+  ibis:{name:"Giant ibis",why:"Cambodia's national bird: dark brown plumage, pale grey wing bars and reddish legs.",v:{plum:"#2f2823",deep:"#1d1814",deepink:"#cfc4b8",saffron:"#e2733d",pink:["#a8442a","#f08a64"],bg:["#fff","#151210"],ink:["#2f2823","#f3ede6"],soft:["#6e6358","#c4b8ab"],panel:["#f5f1eb","#221d19"],line:["#e4dcd1","#3a322b"]}},
+  peafowl:{name:"Green peafowl",why:"Shimmering green and cobalt feathers with bronze 'eyes', found in the eastern forests.",v:{plum:"#0e3b39",deep:"#08262a",deepink:"#b9d3cf",saffron:"#d4a72c",pink:["#1d63a8","#6fb0ff"],bg:["#fff","#0c1716"],ink:["#123331","#e9f3f1"],soft:["#53706c","#a9c4bf"],panel:["#eef6f2","#132423"],line:["#d6e7e0","#22403d"]}},
+  dolphin:{name:"Irrawaddy dolphin",why:"The slate-grey river dolphin of the Mekong near Kratie, with ochre river banks.",v:{plum:"#2c4556",deep:"#1b2d39",deepink:"#bccbd5",saffron:"#e0a35a",pink:["#1f7a8c","#69c6d6"],bg:["#fff","#0f1820"],ink:["#22384a","#eaf1f5"],soft:["#5c7181","#a8bccb"],panel:["#eef3f6","#18242e"],line:["#d9e3ea","#2b3b47"]}},
+  sarus:{name:"Sarus crane",why:"The tallest flying bird: soft grey body and bright red head, seen in the rice fields and wetlands.",v:{plum:"#2a2e33",deep:"#1d2024",deepink:"#c9cdd2",saffron:"#f07a63",pink:["#c0302a","#ff7a6e"],bg:["#fff","#141618"],ink:["#2f3338","#eef0f2"],soft:["#6a7078","#b3b9c0"],panel:["#f3f4f5","#1f2226"],line:["#e1e4e7","#353a40"]}},
+  leopard:{name:"Clouded leopard",why:"The elusive cat of the Cardamom Mountains: tawny coat with dark, cloud-shaped markings.",v:{plum:"#3a2c22",deep:"#241a13",deepink:"#d6c6b3",saffron:"#d99a3e",pink:["#9a5a1c","#e9a65a"],bg:["#fffdf9","#161009"],ink:["#33261d","#f5ece1"],soft:["#76655a","#c8b6a3"],panel:["#f8f0e4","#231a12"],line:["#ecdfcc","#3b2d20"]}},
+  gibbon:{name:"Pileated gibbon",why:"Black and cream gibbons of the Cardamoms, among the green canopy where they sing at dawn.",v:{plum:"#1f2a1e",deep:"#141b13",deepink:"#c9d2c3",saffron:"#e8d39a",pink:["#3f7d3a","#8fd284"],bg:["#fff","#101510"],ink:["#1f2a1e","#eef3ea"],soft:["#5d6b58","#aebba8"],panel:["#f3f6ee","#192118"],line:["#dfe6d6","#2c3a2a"]}}
+};
+function applyPalette(k){const p=PALETTES[k]||PALETTES.lotus,r=document.documentElement.style;
+  Object.entries(p.v).forEach(([n,v])=>r.setProperty("--"+n,Array.isArray(v)?`light-dark(${v[0]},${v[1]})`:v));
+  document.documentElement.dataset.palette=k;try{sessionStorage.setItem("palette",k)}catch(e){}}
+function palettePicker(){
+  let cur;try{cur=sessionStorage.getItem("palette")}catch(e){}cur=PALETTES[cur]?cur:(C.palette||"lotus");applyPalette(cur);
+  if(C.showPalettePicker===false)return;
+  const b=document.createElement("button");b.id="palbtn";b.type="button";b.textContent="🎨 Colour schemes";b.setAttribute("aria-expanded","false");
+  const box=document.createElement("div");box.id="palbox";box.hidden=true;
+  const sw=p=>["plum","saffron","pink","panel"].map(n=>{const v=p.v[n];return `<i style="background:${Array.isArray(v)?v[0]:v}"></i>`}).join("");
+  const draw=()=>{box.innerHTML=`<h3>Try a colour scheme</h3>`+Object.entries(PALETTES).map(([k,p])=>`<button type="button" class="palopt" data-k="${k}" aria-pressed="${k===document.documentElement.dataset.palette}"><span class="palsw">${sw(p)}</span><b>${esc(p.name)}</b><small>${esc(p.why)}</small></button>`).join("")};
+  draw();box.onclick=e=>{const o=e.target.closest(".palopt");if(o){applyPalette(o.dataset.k);draw()}};
+  b.onclick=()=>{box.hidden=!box.hidden;b.setAttribute("aria-expanded",!box.hidden)};
+  document.body.append(box,b)}
+palettePicker();
+
+// ---- router (#home, #regions, #r-siem-reap, #map, #tips, #suggest, #about)
+function route(){
+  const h=location.hash.slice(1)||"home";let html,after;
+  if(h==="map"||h==="regions"){location.replace("#home");return}
+  if(h.startsWith("r-")){const name=regions.find(r=>"r-"+slug(r)===h);html=name?pages.region(name):notFound();if(name)after=()=>wireRegion(name)}
+  else if(pages[h]){html=pages[h]();after={home:wireMap,suggest:wireSuggest,places:wirePlaces,random:wireRandom}[h]}
+  else html=notFound();
+  $("#main").innerHTML=html;
+  const navKey=h;
+  document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+navKey));
+  $("#strip").hidden=h==="suggest";$("#strip2").hidden=h==="tips";$("#strip3").hidden=h==="places";$("#strip4").hidden=h==="random";
+  after&&after();
+  window.scrollTo(0,0);
+}
+
+Promise.all([load(C.places),load(C.tips).catch(()=>[])]).then(([pl,tp])=>{
+  P=pl.filter(p=>p.name).map((p,i)=>({...p,id:p.id||String(i+1),pick:yes(p.highlight)}));
+  T=tp.filter(t=>t.topic||t.tip);
+  cats=[...new Set(P.map(p=>p.category).filter(Boolean))];
+  cats.forEach((c,i)=>catColor[c]=CAT_COLORS[i%CAT_COLORS.length]);
+  P.forEach(p=>p.area=areaOf(p.region));setProvinces();
+  // rows with no (known) region, e.g. new suggestions with only a map link: take the region from the province found on the map
+  P.forEach(p=>{if(p.area==="Other places"&&provArea(p.prov)){p.area=provArea(p.prov);if(!p.region)p.region=p.prov}});
+  regions=AREAS.map(a=>a[0]).filter(a=>P.some(p=>p.area===a)).concat(P.some(p=>p.area==="Other places")?["Other places"]:[]);
+  const mb=$("#menubtn"),nv=$("#nav"),setMenu=o=>{nv.hidden=!o;mb.setAttribute("aria-expanded",o)};
+  mb.addEventListener("click",e=>{e.stopPropagation();setMenu(nv.hidden)});
+  addEventListener("click",e=>{if(!e.target.closest("#nav"))setMenu(false)});
+  addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+  addEventListener("hashchange",()=>setMenu(false));
+  route();addEventListener("hashchange",route);
+}).catch(err=>{$("#loading").textContent="Sorry, the list of places couldn't be loaded. Please try again in a moment.";console.error(err)});
+
+addEventListener("claude:export",e=>e.detail.setRows("#main",P.map(p=>({Name:p.name,Region:p.region,Category:p.category,Description:p.description,"Best time":p.best_season,Link:p.link_1,"More info":p.link_2}))));
+}
+</script>
+</body>
+</html>
