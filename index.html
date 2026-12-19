@@ -224,6 +224,7 @@ footer a{color:#fff}
 [hidden]{display:none!important}
 .ddl label{flex-direction:row;font-weight:400}.ddl input{width:18px;height:18px;min-height:0;padding:0}
 .legal h2{font-size:1.15rem;margin:1.6em 0 .4em}.legal ul{padding-left:1.2em;max-width:66ch}.legal li{margin:.5em 0}.small{font-size:.85rem}
+.aboutme{background:var(--panel);border-radius:14px;padding:1.1em 1.3em .3em;margin:1.2em 0 1.6em;max-width:72ch}.aboutme h2{margin-top:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -484,6 +485,9 @@ const pages = {
   },
   about(){
     return `<section class="band"><div class="wrap legal"><h1>About this site</h1>
+      <div class="aboutme"><h2>About me</h2>
+      <p>I lived in Cambodia for three years and fell in love with this beautiful kingdom, often called the Kingdom of Wonder and, by many who visit, the kingdom of smiles. I made this guide mainly for my friends and family, so they can discover it too.</p>
+      <p>What you find here is a personal selection: a few options and ideas, not a complete guide. There are many, many more places waiting to be discovered. If you know one that belongs here, I'd love to hear about it on the <a href="#suggest">Suggest a place</a> page, and please feel free to share this site with anyone planning a trip.</p></div>
       <p>This site collects personal recommendations for travelling in Cambodia, to make good places and practical information easier to find and share. It is a private, non-commercial project: free to use, with no ads and no affiliate links.</p>
       <h2>Check before you go</h2>
       <p>Everything here is shared in good faith, based on personal experience and opinion, and is for general information only. It is not professional travel, safety, medical, legal or financial advice. Opening times, prices, border rules and safety conditions change quickly, and some details may be incomplete, out of date or wrong. Always check official sources and your own government's travel advice before you travel. If something is out of date, <a href="#suggest">let us know</a>.</p>
