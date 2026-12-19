@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A personal guide to Cambodia</title>
 <meta name="claude:search" content="A travel website with personal recommendations for Cambodia: temples, nature, food, spas, islands and practical tips, grouped by region. Visitors browse region pages, filter an interactive map of pinned places, read good-to-know advice and suggest new places through a form. Warm sunset colours with an illustrated temple scene, like a friendly travel guide.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#170d1b);--ink:light-dark(#2b1630,#f7eef3);--soft:light-dark(#6d5872,#c9b6cf);
@@ -224,6 +223,7 @@ footer a{color:#fff}
 .loading{padding:60px 0;color:var(--soft)}
 [hidden]{display:none!important}
 .ddl label{flex-direction:row;font-weight:400}.ddl input{width:18px;height:18px;min-height:0;padding:0}
+.legal h2{font-size:1.15rem;margin:1.6em 0 .4em}.legal ul{padding-left:1.2em;max-width:66ch}.legal li{margin:.5em 0}.small{font-size:.85rem}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -474,18 +474,37 @@ const pages = {
       <div class="thanks" id="thanks" hidden><h3>Thank you!</h3><p style="margin:0">Your suggestion has been received and will be reviewed before it appears on the site.</p></div>
       <form id="sform" novalidate>
         <label>Name of the place<input id="s-name" required autocomplete="off"></label>
-        <label>Category<select id="s-category"><option value="">Choose a category</option>${(C.form?.categories||cats).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+        <label>Category<select id="s-category"><option value="">Choose a category</option>${(C.form?.categories?(Array.isArray(C.form.categories)?C.form.categories:Object.keys(C.form.categories)):cats).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
         <label class="full">Google Maps link<input id="s-link" type="url" inputmode="url" required placeholder="https://maps.app.goo.gl/..."></label>
         <label class="full">Why do you recommend it?<textarea id="s-tip" required placeholder="What makes it special, when to go, anything to know"></textarea></label>
         <label>Your name (optional)<input id="s-who" autocomplete="name"></label>
+        <p class="soft small full">Your answers are sent to Google Forms and seen only by the site owner, to review your suggestion. Your name is never published. <a href="#about">Privacy</a></p>
         <div class="full"><button class="btn" type="submit">Send suggestion</button> <span id="ferr" class="season" role="alert"></span></div>
       </form></div></section>`;
   },
   about(){
-    return `<section class="band"><div class="wrap"><h1>About this site</h1>
-      <p>This site collects personal recommendations for travelling in Cambodia, to make good places and practical information easier to find and share. It is free to use and has no ads.</p>
-      <p>Places are checked before they are added, but things change: opening times, prices and border rules can move quickly, so please check before you go. If something is out of date, <a href="#suggest">let us know</a>.</p>
-      <p class="soft">Map outlines: Natural Earth (public domain).</p></div></section>`;
+    return `<section class="band"><div class="wrap legal"><h1>About this site</h1>
+      <p>This site collects personal recommendations for travelling in Cambodia, to make good places and practical information easier to find and share. It is a private, non-commercial project: free to use, with no ads and no affiliate links.</p>
+      <h2>Check before you go</h2>
+      <p>Everything here is shared in good faith, based on personal experience and opinion, and is for general information only. It is not professional travel, safety, medical, legal or financial advice. Opening times, prices, border rules and safety conditions change quickly, and some details may be incomplete, out of date or wrong. Always check official sources and your own government's travel advice before you travel. If something is out of date, <a href="#suggest">let us know</a>.</p>
+      <h2>No liability</h2>
+      <p>The content is provided "as is", without any guarantee of accuracy, completeness or suitability. You use this site, and make any travel plans, bookings or decisions based on it, entirely at your own risk and responsibility. To the fullest extent permitted by law, the site owner accepts no liability or responsibility for any loss, injury, damage, cost or inconvenience arising from the use of this site, from relying on its content, or from any place, service or link mentioned on it.</p>
+      <h2>Places and links</h2>
+      <p>Places, businesses, tour operators and apps are mentioned as personal recommendations only, not as endorsements or advertising. Any booking or purchase is a contract between you and that provider. The site owner has no control over, and is not responsible for, third-party websites, services, prices or conduct. Ratings and reviews shown on Google Maps belong to Google and its users.</p>
+      <h2>Made with AI support</h2>
+      <p>This website was built, and many of its texts were written, with the support of Claude, an AI assistant made by Anthropic, based on the site owner's own recommendations. AI-assisted content can contain mistakes. It has been reviewed, but please treat it like any other unofficial travel tip.</p>
+      <h2>Privacy and your data</h2>
+      <ul>
+        <li><b>No tracking.</b> This site uses no cookies, no analytics, no advertising and no accounts. Fonts and the map library are stored on this site itself. If you switch colour scheme, that choice is kept only in your browser for the current visit.</li>
+        <li><b>Hosting.</b> The site is hosted on GitHub Pages (GitHub, Inc., USA). Like any web host, GitHub processes technical data such as your IP address and browser details to deliver the pages and keep them secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
+        <li><b>Photos and street maps.</b> Photos are loaded from Wikimedia Commons (Wikimedia Foundation), and the detailed Phnom Penh and Siem Reap maps from OpenStreetMap. When your browser loads them, these services receive your IP address and browser details under their own privacy policies.</li>
+        <li><b>Links to Google Maps and other sites.</b> When you open a link, you leave this site and the other site's privacy policy applies.</li>
+        <li><b>Suggest a place.</b> What you type in the form (place name, category, Google Maps link, why you recommend it and, if you choose, your name) is sent to Google Forms (Google) and stored in a spreadsheet that only the site owner can see. It is used only to review your suggestion. If the place is added, its description may be published on this site, without your name. Your name is optional, and a first name or nickname is fine. Please do not enter personal information about other people. Google may process this data outside your country, including in the USA; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+        <li><b>Your rights.</b> You can ask for a suggestion you sent to be deleted by sending a new suggestion with "Please delete" and the place name in the text. Suggestions are deleted once they have been reviewed and are no longer needed.</li>
+      </ul>
+      <h2>Credits</h2>
+      <p class="soft">Photos: Wikimedia Commons, credited on each photo under their own licences. Map outlines: Natural Earth (public domain). Street maps: &copy; OpenStreetMap contributors. Map library: Leaflet (BSD licence). Font: Kantumruy Pro (SIL Open Font License). Names and brands of places belong to their owners.</p>
+      <p class="soft">Last updated: December 2026.</p></div></section>`;
   }
 };
 function grouped(list){const ord=AREAS.flatMap(a=>a[1]),subs=[...new Set(list.map(p=>p.region))].sort((a,b)=>(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99));
@@ -531,8 +550,8 @@ function wireMap(){
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sel){st.sel=null;drawPins(svg,vis(),null);side()}});
   // Street-level map (OpenStreetMap) for the two cities
   const DETAIL=["Phnom Penh","Siem Reap"];let lm=null,lyr=null;
-  const loadLeaflet=()=>window.L?Promise.resolve():Promise.all([new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";c.onload=ok;c.onerror=no;document.head.appendChild(c)}),
-    new Promise((ok,no)=>{const j=document.createElement("script");j.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";j.onload=ok;j.onerror=no;document.head.appendChild(j)})]);
+  const loadLeaflet=()=>window.L?Promise.resolve():Promise.all([new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="vendor/leaflet/leaflet.css";c.onload=ok;c.onerror=no;document.head.appendChild(c)}),
+    new Promise((ok,no)=>{const j=document.createElement("script");j.src="vendor/leaflet/leaflet.js";j.onload=ok;j.onerror=no;document.head.appendChild(j)})]);
   const streetPins=()=>{if(!lm)return;lyr.clearLayers();vis().filter(hasXY).forEach(p=>{const m=L.circleMarker([+p.latitude,+p.longitude],{radius:p.pick?10:8,color:"#fff",weight:2,fillColor:catColor[p.category]||"#888",fillOpacity:1});
     m.bindTooltip(p.name,{direction:"top",offset:[0,-8]});m.on("click",e=>{st.sel=p.id;side(e.containerPoint)});m.addTo(lyr)})};
   const streetOn=()=>!$("#street").hidden;
@@ -600,7 +619,7 @@ function wireSuggest(){
     const v=id=>$("#s-"+id).value.trim();
     if(!v("name")||!v("category")||!v("link")||!v("tip")){$("#ferr").textContent="Please add the place name, a category, the Google Maps link and why you recommend it.";return}
     $("#ferr").textContent="";
-    if(C.form?.action){const body=new URLSearchParams();for(const [k,entry] of Object.entries(C.form.fields||{}))if(entry&&$("#s-"+k))body.append(entry,v(k));
+    if(C.form?.action){const body=new URLSearchParams();for(const [k,entry] of Object.entries(C.form.fields||{}))if(entry&&$("#s-"+k)){let val=v(k);const fc=C.form.categories;if(k==="category"&&fc&&!Array.isArray(fc)&&fc[val])val=fc[val];body.append(entry,val)}
       try{await fetch(C.form.action,{method:"POST",mode:"no-cors",body})}catch(err){$("#ferr").textContent="Sorry, that didn't go through. Please try again later.";return}}
     f.reset();f.hidden=true;$("#thanks").hidden=false;
     if(!C.form?.action)$("#thanks p").textContent="This is the preview, so nothing was sent. Once the form is connected, suggestions will arrive in a spreadsheet for review.";
@@ -660,7 +679,7 @@ function route(){
 Promise.all([load(C.places),load(C.tips).catch(()=>[])]).then(([pl,tp])=>{
   P=pl.filter(p=>p.name).map((p,i)=>({...p,id:p.id||String(i+1),pick:yes(p.highlight)}));
   T=tp.filter(t=>t.topic||t.tip);
-  cats=[...new Set(P.map(p=>p.category).filter(Boolean))];
+  cats=[...new Set(P.map(p=>p.category).filter(Boolean))];{const o=C.categoryOrder||[],ix=c=>{const i=o.indexOf(c);return i<0?999:i};cats.sort((a,b)=>ix(a)-ix(b))}
   cats.forEach((c,i)=>catColor[c]=CAT_COLORS[i%CAT_COLORS.length]);
   P.forEach(p=>p.area=areaOf(p.region));setProvinces();
   // rows with no (known) region, e.g. new suggestions with only a map link: take the region from the province found on the map
